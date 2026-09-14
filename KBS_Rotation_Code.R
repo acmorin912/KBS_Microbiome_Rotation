@@ -2,49 +2,22 @@
 #  KBS LTER MULTI-KINGDOM MICROBIOME, 2018-2020
 #  Combined analysis code for Morin et al.
 #
-#  The project's fifteen working scripts placed end to end in one file, in the
-#  order they need to run. The analysis is unchanged. Two kinds of edit were
-#  made, and nothing else:
-#
-#    1  the repeated library() calls and colour definitions were deleted from
-#       each script, because both are now handled once at the top of this file
-#    2  one bug fix in section 5, documented in full where it appears
-#
-#  HOW TO RUN
-#      # restart R first, so nothing is left over from a previous session
-#      source("KBS_combined_analysis.R", echo = TRUE)
-#  Use source() rather than pasting blocks by hand. That is what guarantees the
-#  order below is respected, and most of the confusing errors in this kind of
-#  script come from running things out of order in a session that already has
-#  half-built objects in it.
-#
-#  ORDER
-#    - section  1 builds every phyloseq object the rest of the file uses
-#    - section  5 builds seq_bac and seq_fungi, which section 6 needs, which is
-#                 why Figure 1 comes before the PERMANOVA
-#    - sections 5, 12, 13 and 14 write the CSVs that section 15 reads
-#
-#  WORKING DIRECTORY
-#  Section 1 calls setwd() three times: bacterial inputs, fungal inputs, then
-#  the output folder. Everything written afterwards goes to the output folder,
-#  with one exception flagged in place at section 13.
-#
 #  CONTENTS
-#     1  Pipelines, subsetting and verification          (CombinedRunning.R)
-#     2  Rarefaction curves                              (rarecurves.R)
-#     3  Community composition tables                    (communitycompositiontables.R)
-#     4  Alpha diversity                                 (alpha.R)
-#     5  Figure 1 and indicator species analysis         (Fig1.R)
-#     6  PERMANOVA                                       (PERMAFINAL.R)
-#     7  Pairwise PERMANOVA heatmap                      (r_2.R)
-#     8  Distance-based redundancy analysis              (db-rda.R)
-#     9  Compartment overlap and cultivar confounding    (Cultivar.R)
-#    10  Niche-level clustering                          (NicheLevel.R)
-#    11  Management and growth stage PCoA and UpSet      (supplementalpcoa.R)
-#    12  Cross-kingdom co-occurrence networks            (HUB.R)
-#    13  Random forest                                   (RF_Man.R)
-#    14  Differential abundance tables and volcano plots (deseqvolcano.R)
-#    15  Four-way analysis overlap                       (ASV_overlap.R)
+#     1  Pipelines, subsetting and verification
+#     2  Rarefaction curves                          
+#     3  Community composition tables                 
+#     4  Alpha diversity                                
+#     5  Figure 1 and indicator species analysis     
+#     6  PERMANOVA                                      
+#     7  Pairwise PERMANOVA heatmap                      
+#     8  Distance-based redundancy analysis 
+#     9  Compartment overlap and cultivar confounding
+#    10  Niche-level clustering
+#    11  Management and growth stage PCoA and UpSet
+#    12  Cross-kingdom co-occurrence networks            
+#    13  Random forest                                   
+#    14  Differential abundance tables and volcano plots 
+#    15  Four-way analysis overlap                       
 # =============================================================================
 
 
